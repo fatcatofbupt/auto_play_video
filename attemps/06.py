@@ -17,7 +17,8 @@ async def get_video_titles_and_status(page):
         videos_info.append({
             'element': title_element,
             'title': title_text.strip(),
-            'completed': is_completed
+            # 'completed': is_completed
+            'completed': False
         })
     
     # 在所有iframe中查找标题
@@ -34,12 +35,34 @@ async def get_video_titles_and_status(page):
                     'element': title_element,
                     'title': title_text.strip(),
                     'completed': is_completed
+                    # 'completed': False
                 })
         except Exception as e:
             print(f"在iframe中查找标题时出错: {e}")
     
     return videos_info
-
+async def check_if_video_completed(frame):
+    print(f"check if video completed")
+    """Check if the video has been completed by detecting the task point status icon"""
+    try:
+        # Get the associated page from the frame
+        page = frame.page
+        
+        # Check all frames in the page (including nested frames)
+        for current_frame in page.frames:
+            # Look for the task point icon element
+            completion_element = await current_frame.query_selector("div.ans-job-icon.ans-job-icon-clear")
+            if completion_element:
+                aria_label = await completion_element.get_attribute("aria-label")
+                # Check if the status has changed to "已完成"
+                if aria_label == "任务点已完成":
+                    print(f"Video completion detected (in frame: {current_frame.url})")
+                    return True
+        
+        return False
+    except Exception as e:
+        print(f"Error checking video completion status: {e}")
+        return False
 async def handle_quiz(frame):
     '''
     判断题和单选题
@@ -137,6 +160,7 @@ async def play_incomplete_videos():
             
             # 等待页面加载和视频准备
             await asyncio.sleep(2)
+            video_completed=False
             
             try:
                 # 查找包含视频播放按钮的iframe
@@ -153,45 +177,22 @@ async def play_incomplete_videos():
                             # 点击播放按钮
                             await play_button.click()
                             print("已点击播放按钮")
+                            if await check_if_video_completed(frame):
+                                print("任务点已经完成！！")
+                                video_completed=True
+                                break
                             
                             # 等待视频开始播放
                             await frame.wait_for_selector(".vjs-playing", timeout=15000)
                             print("视频开始播放")
-                            
-                            # 获取视频时长（秒）
-                            try:
-                                # 获取视频时长
-                                duration_display = await frame.wait_for_selector(".vjs-duration-display", timeout=3000)
-                                duration_text = await duration_display.inner_text()
-                                print(f"视频时长显示: {duration_text}")
-                                
-                                # 将时长转换为秒数
-                                try:
-                                    minutes, seconds = map(int, duration_text.split(":"))
-                                    duration_seconds = minutes * 60 + seconds
-                                    print(f"视频时长: {duration_seconds} 秒")
-                                except ValueError:
-                                    print("无法解析视频时长，默认使用20分钟")
-                                    duration_seconds = 20 * 60  # 默认20分钟
-                                
-                                # 计算等待时间
-                                wait_time = duration_seconds + 10
-                            except Exception:
-                                # 如果无法获取时长，默认等待20分钟
-                                wait_time = 1200
-                            
-                            # 开始播放并每5秒检测是否有选择题
-                            elapsed_time = 0
-                            while elapsed_time < wait_time:
-                                # 检测是否有选择题
+                            while True:
                                 quiz_handled = await handle_quiz(frame)
-                                if quiz_handled:
-                                    print("选择题已处理，继续播放视频")
                                 
-                                # 等待5秒
+                                # Check completion status and exit loop if completed
+                                if await check_if_video_completed(frame):
+                                    print("Video playback completed successfully")
+                                    break
                                 await asyncio.sleep(5)
-                                elapsed_time += 5
-                            
                             print(f"第 {i} 个未完成的视频播放完成")
                             break  # 找到并处理完播放按钮后退出循环
                             
@@ -204,16 +205,19 @@ async def play_incomplete_videos():
                     else:
                         # 如果没找到，等待几秒后重试
                         print(f"未找到播放按钮，等待3秒后重试 ({attempt + 1}/5)")
-                        await asyncio.sleep(1)
+                        await asyncio.sleep(0.5)
                 
                 if not found_play_button:
                     print("未能找到播放按钮，跳过该视频")
                     continue
-                
-                # 如果不是最后一个视频，则等待20分钟再播放下一个
-                if i < len(incomplete_videos):
-                    print("等待20分钟后再播放下一个视频...")
-                    await asyncio.sleep(1200)
+                if video_completed:
+                    print("视频已经完成，开始处理下一个")
+                    
+                    continue
+                # # 如果不是最后一个视频，则等待20分钟再播放下一个
+                # if i < len(incomplete_videos):
+                #     print("等待20分钟后再播放下一个视频...")
+                #     await asyncio.sleep(1200)
                     
             except Exception as e:
                 print(f"播放视频时出错: {e}")
