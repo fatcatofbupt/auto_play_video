@@ -4,6 +4,9 @@ import time
 
 ENDPOINT_URL = "http://localhost:9222"
 
+target_url="https://mooc1.chaoxing.com/mycourse/studentstudy?chapterId=1051677797&courseId=256085748&clazzid=129623881&cpi=16029837&enc=4b5f471bcec96d3cc0b3ec31a43b0fe7&mooc2=1&openc=aab1e6c3661930392212f8170a4fbacd"
+target_url="https://mooc1.chaoxing.com/mycourse/studentstudy?chapterId=1051678022&courseId=256085746&clazzid=129623877&cpi=16029837&enc=a813d20419b5f83e20575a97bcf6aed9&mooc2=1&openc=38d38b2e5cdc861f7e5dc8751947d29a"
+
 async def get_video_titles_and_status(page):
     """获取所有视频标题及其完成状态 (改进版)"""
     videos_info = []
@@ -276,7 +279,6 @@ async def play_incomplete_videos():
         page = context.pages[0] if context.pages else await context.new_page()
         
         # 目标页面URL
-        target_url = "https://mooc1.chaoxing.com/mycourse/studentstudy?chapterId=1051677484&courseId=256085744&clazzid=129623874&cpi=16029837&enc=eb1700953488440b4c738367e366b4f4&mooc2=1&openc=f13b41786ea3b5cc5b8e95ef8d1b987d"
         # 导航到目标页面
         await page.goto(target_url)
         print("已导航到目标页面")
