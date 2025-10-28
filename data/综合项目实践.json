@@ -1,0 +1,107 @@
+[
+    {
+        "module_id": "1",
+        "module_name": "Python requests 发送和解析 HTTP 请求基础",
+        "module_content": "1. HTTP 协议核心知识：讲解 HTTP 协议的基本概念，包括请求与响应的工作原理、常见 HTTP 状态码（如 200、404、500 等）及 GET、POST 等请求方法的适用场景，帮助学生理解网络通信的底层逻辑；2. requests 库基础操作：演示 Python requests 库的安装方法，教授使用该库发送 GET 请求的基本语法，包括指定 URL、设置请求头，以及获取响应数据（如响应文本、状态码）的方法，通过简单案例（如获取指定网页内容）让学生上手实践；3. HTTP 响应解析入门：指导学生解析 GET 请求返回的响应数据，包括提取网页文本、处理 JSON 格式响应，初步掌握数据提取的基本思路，明确重点为理解 requests 库的作用，难点为正确构建请求和解析响应数据",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重基础操作演示与简单练习（如使用 requests 库发送简单 GET 请求获取指定网页内容、解析基础响应数据），为后续项目铺垫"
+    },
+    {
+        "module_id": "2",
+        "module_name": "Python requests 发送和解析 HTTP 请求进阶",
+        "module_content": "1. POST 请求实践：讲解 POST 请求的应用场景（如表单提交），教授使用 requests 库发送 POST 请求的方法，包括构造表单数据、设置请求头参数，通过模拟登录简单网站等案例加深理解；2. 请求异常处理：介绍 HTTP 请求中常见的异常类型（如网络连接超时、请求被拒绝等），教授使用 try-except 语句捕获并处理异常，确保程序稳定性，结合实例演示异常处理的完整流程；3. 项目训练讲解：说明简单网页数据抓取任务要求，指导学生综合运用 GET/POST 请求及异常处理知识完成任务",
+        "module_practice_name": "简单网页多页面数据抓取",
+        "module_practice_content": "使用 requests 库抓取指定网站多页面数据，需综合运用 GET/POST 请求方法，添加请求异常处理逻辑，完成数据抓取后进行初步整理（如去除冗余字符、规整数据格式）"
+    },
+    {
+        "module_id": "3",
+        "module_name": "HTML 基础与网页结构认知",
+        "module_content": "1. HTML 文档结构：讲解 HTML 的基本语法规则，包括 DOCTYPE 声明、html、head、body 等根标签的作用，以及标签的嵌套关系，通过分析典型网页的 HTML 源码，帮助学生建立网页结构认知；2. HTML 常用标签与属性：详细介绍 div、span、a、img、table 等常用标签的功能，以及 class、id、src、href 等属性的用法，结合实例说明不同标签在网页布局和内容展示中的作用；3. HTML 文档树模型：引入文档对象模型（DOM）概念，讲解 HTML 标签如何构成树形结构，为后续使用 BeautifulSoup 解析网页奠定理论基础，通过可视化工具展示 DOM 树结构，增强学生理解",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重理论讲解与网页源码分析练习（如分析典型网页的 HTML 标签结构、识别常用标签及属性），为后续解析项目打基础"
+    },
+    {
+        "module_id": "4",
+        "module_name": "BeautifulSoup 解析 HTML 技术",
+        "module_content": "1. BeautifulSoup 库基础：讲解 BeautifulSoup 库的安装方法及核心功能，介绍解析器（如 lxml、html.parser）的选择与配置，演示创建 BeautifulSoup 对象的基本步骤；2. 网页元素定位与提取：教授使用 find ()、find_all () 方法根据标签名、类名、ID 等属性定位网页元素，提取元素内的文本、属性值（如链接、图片地址），通过解析简单网页案例（如提取新闻标题和链接）进行实操训练；3. 复杂 HTML 解析技巧：针对嵌套层级较深的网页结构，讲解如何组合使用标签选择器、CSS 选择器（select () 方法）定位元素，处理动态加载网页的静态源码解析问题，明确重点为理解 HTML 结构，难点为复杂页面的元素定位",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重解析方法实操训练（如使用 BeautifulSoup 定位并提取简单网页的标题、链接、图片地址），为后续爬虫项目中的网页解析环节打基础"
+    },
+    {
+        "module_id": "5",
+        "module_name": "Chrome DevTool 基础功能",
+        "module_content": "1. Chrome DevTool 开启与界面介绍：演示 Chrome 浏览器开发者工具的开启方式（快捷键 F12、右键 “检查”），介绍 Elements、Console、Sources、Network 等核心面板的布局与功能定位，帮助学生熟悉工具界面；2. Elements 面板使用：讲解 Elements 面板查看和修改 HTML 元素、CSS 样式的方法，演示通过面板定位网页元素、查看元素属性，辅助理解网页结构，为爬虫元素定位提供直观参考；3. Console 面板调试：介绍 Console 面板的基本功能，包括执行 JavaScript 代码、打印调试信息、查看错误日志，演示使用 Console 面板测试网页交互逻辑，辅助排查网页分析中的问题",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重工具基础功能演示与操作练习（如使用 Elements 面板定位网页元素、Console 面板打印调试信息），为后续进阶应用项目打基础"
+    },
+    {
+        "module_id": "6",
+        "module_name": "Chrome DevTool 进阶应用",
+        "module_content": "1. Network 面板分析网络请求：详细讲解 Network 面板的功能，包括查看网页加载过程中的所有网络请求（如 HTML、CSS、JS、图片请求），分析请求方法、URL、响应状态码、响应时间，演示筛选和搜索特定请求的技巧；2. Sources 面板查看源码：介绍 Sources 面板查看网页源代码、调试 JavaScript 代码的方法，演示设置断点、单步执行代码，帮助学生理解动态网页的加载逻辑，为处理动态内容爬取提供支持；3. 项目训练讲解：说明网页元素与网络请求分析任务要求，指导学生使用 Chrome DevTool 完成指定网站分析",
+        "module_practice_name": "网页元素与网络请求分析",
+        "module_practice_content": "使用 Chrome DevTool 分析指定网站，通过 Elements 面板定位目标元素（如商品信息、新闻内容），通过 Network 面板抓取关键网络请求（如数据接口），记录请求方法、URL、响应状态码等信息，最终撰写网页分析报告"
+    },
+    {
+        "module_id": "7",
+        "module_name": "网络爬虫基本原理与环境搭建",
+        "module_content": "1. 网络爬虫概念与工作流程：讲解网络爬虫的定义、分类（通用爬虫、聚焦爬虫）及核心工作流程（URL 队列、发送请求、解析响应、存储数据），介绍爬虫的应用场景（数据采集、舆情分析等），强调合法合规爬取的重要性；2. 爬虫开发环境配置：演示 Python 3.x 环境的安装与配置，讲解 requests、BeautifulSoup、lxml 等爬虫常用库的安装方法，验证环境是否正常运行（如执行简单请求代码）；3. 爬虫伦理与法律规范：介绍 robots 协议的作用与解读方法，讲解爬虫开发中需遵守的法律规定（如不侵犯隐私、不干扰网站正常运行），培养学生合法合规的爬虫开发意识",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重原理讲解与环境配置操作（如安装 Python 3.x 及 requests、BeautifulSoup 库，验证环境可用性），为后续爬虫实践项目打基础"
+    },
+    {
+        "module_id": "8",
+        "module_name": "爬取豆瓣电影 TOP250 实践",
+        "module_content": "1. 豆瓣电影 TOP250 网页分析：使用 Chrome DevTool 分析目标网页的结构，定位电影名称、评分、导演、上映时间等信息对应的 HTML 元素，确定爬取目标与数据字段；2. 爬虫程序编写（单页爬取）：指导学生编写 Python 代码，使用 requests 库发送请求获取网页源码，通过 BeautifulSoup 解析源码，提取单页电影数据，演示数据打印与简单清洗（如去除空格、特殊字符）；3. 爬虫程序优化（多页爬取）：分析豆瓣电影 TOP250 的分页规律（URL 参数变化），讲解循环构造多页 URL 的方法，实现多页数据爬取，添加异常处理（如请求失败重试），明确重点为爬虫原理理解，难点为多页爬取逻辑实现",
+        "module_practice_name": "爬取豆瓣电影 TOP250 数据",
+        "module_practice_content": "使用 Python 编写爬虫程序，通过 requests 库获取豆瓣电影 TOP250 网页源码，借助 BeautifulSoup 解析源码，提取电影名称、评分、导演、上映时间等数据；先实现单页数据爬取，再根据 URL 分页规律（如 start 参数变化），编写循环逻辑实现多页数据爬取，添加请求失败重试等异常处理，最终将爬取的数据进行简单清洗（如去除空格、特殊字符）并打印展示"
+    },
+    {
+        "module_id": "9",
+        "module_name": "二手房网站房产信息爬取实践",
+        "module_content": "1. 二手房网站结构分析：使用 Chrome DevTool 分析目标二手房网站的网页结构，定位房产信息（如房源标题、价格、面积、户型、地址）对应的 HTML 元素，查看网络请求，确定数据加载方式（静态加载 / 动态加载）；2. 房产数据爬取实现（单页爬取）：指导学生编写 Python 代码，使用 requests 库获取网页源码，通过 BeautifulSoup 解析源码，提取房产数据字段，处理数据中的冗余信息（如去除广告内容、统一数据格式），实现单页房产数据爬取；3. 多页爬取与数据存储：分析网站分页规律，构造多页 URL，实现批量爬取多页房产数据，将爬取结果存储到 Excel 文件（使用 openpyxl 库）或 CSV 文件，添加异常处理（如网页加载失败、数据缺失），明确重点为网站结构分析，难点为数据解析与格式统一",
+        "module_practice_name": "二手房网站房产信息爬取",
+        "module_practice_content": "使用 Python 编写爬虫程序，通过 Chrome DevTool 分析二手房网站结构，定位房源标题、价格、面积、户型、地址等信息对应的 HTML 元素；使用 requests 库获取网页源码，借助 BeautifulSoup 解析源码并提取房产数据，处理冗余信息（如去除广告内容）；分析网站分页规律（如 page 参数变化），构造多页 URL 实现批量爬取，使用 openpyxl 库或 CSV 模块将爬取结果存储到 Excel 或 CSV 文件，同时添加网页加载失败、数据缺失等异常处理逻辑"
+    },
+    {
+        "module_id": "10",
+        "module_name": "在线词典服务与 API 基础",
+        "module_content": "1. 在线词典服务概念：讲解在线词典服务的工作原理，介绍 API（应用程序编程接口）的定义、作用及调用流程，说明 API 密钥、请求参数、响应格式（如 JSON）的基本概念；2. 在线词典 API 文档解读：以常见在线词典 API（如有道词典 API）为例，讲解 API 文档的结构，包括请求 URL、请求方法、必填参数（如单词、API 密钥）、响应字段含义，演示解读文档获取关键信息的方法；3. API 调用环境准备：指导学生注册在线词典 API 账号、获取 API 密钥，配置请求头参数，验证 API 可用性（如通过 Postman 或简单 Python 代码发送测试请求），确保后续批量调用正常",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重 API 基础概念讲解与调用环境准备（如注册在线词典 API 账号、获取 API 密钥、使用 Postman 发送测试请求验证 API 可用性），为后续批量调用 API 项目打基础"
+    },
+    {
+        "module_id": "11",
+        "module_name": "Python 批量调用在线词典 API",
+        "module_content": "1. 单单词 API 调用实践：编写 Python 代码，使用 requests 库发送请求调用在线词典 API，传递单个单词参数，解析 JSON 格式响应，提取单词的释义、例句等信息，打印并展示结果；2. 批量查询功能实现：讲解从文本文件读取批量单词列表的方法，通过循环遍历单词列表，批量发送 API 请求，处理请求频率限制（如添加时间间隔 time.sleep ()），避免请求被拒绝；3. 查询结果存储与优化：教授将批量查询结果以文本、Excel 格式存储到本地文件的方法，添加异常处理（如 API 调用失败、单词不存在），优化脚本性能（如多线程查询），明确重点为 API 理解，难点为批量调用与异常处理",
+        "module_practice_name": "Python 批量查询单词",
+        "module_practice_content": "使用 Python 编写脚本，首先实现单单词 API 调用（调用在线词典 API，传递单个单词参数，解析 JSON 响应并提取释义、例句等信息）；再从文本文件中读取批量单词列表，通过循环遍历列表批量发送 API 请求，添加 time.sleep () 处理请求频率限制；将批量查询结果以文本或 Excel 格式存储到本地文件，同时添加 API 调用失败、单词不存在等异常处理逻辑，可尝试多线程查询优化脚本性能"
+    },
+    {
+        "module_id": "12",
+        "module_name": "Pillow 库基础与图像基本概念",
+        "module_content": "1. Pillow 库安装与介绍：讲解 Pillow 库的安装方法（pip install pillow），介绍其作为 Python 图像处理核心库的功能（如图像打开、保存、基本操作），演示导入 Pillow 库（from PIL import Image）的基本步骤；2. 图像基本概念：讲解像素、颜色模式（RGB、RGBA、灰度模式）、坐标系（图像左上角为原点）的定义，通过打开不同格式图片（JPG、PNG），查看图像尺寸、模式等属性，增强学生对图像概念的理解；3. Pillow 库基础操作：演示使用 Pillow 打开、显示、保存图像的方法，讲解图像格式转换（如 JPG 转 PNG）、尺寸查看与修改（resize () 方法）的基本语法，通过简单案例（如打开并保存图片）进行实操训练",
+        "module_practice_name": "无独立实训项目",
+        "module_practice_content": "侧重 Pillow 库基础操作与图像概念理解（如安装 Pillow 库、使用 Pillow 打开 / 保存不同格式图片、查看图像尺寸与模式、实现 JPG 与 PNG 格式转换），为后续图像处理项目打基础"
+    },
+    {
+        "module_id": "13",
+        "module_name": "Pillow 实现图片几何操作",
+        "module_content": "1. 图像旋转操作：讲解使用 rotate () 方法实现图像旋转的语法，包括指定旋转角度、设置旋转后图像的填充颜色（expand 参数），演示旋转 90 度、180 度、自定义角度的效果，处理旋转后图像裁剪问题；2. 图像缩放操作：教授使用 resize () 方法进行图像缩放的方法，包括指定目标尺寸（像素值）、选择缩放算法（如 Image.ANTIALIAS），演示按比例缩放、固定尺寸缩放的实现，对比不同缩放算法的效果差异；3. 项目训练讲解：说明图片几何变换实践任务要求，指导学生使用 Pillow 完成指定图片的旋转与缩放操作",
+        "module_practice_name": "图片几何变换实践",
+        "module_practice_content": "使用 Pillow 对指定图片进行几何操作：通过 rotate () 方法实现 45 度、135 度等自定义角度旋转，设置 expand 参数处理旋转后图像裁剪问题；通过 resize () 方法实现图像缩放（如缩小为原尺寸的 50%、放大为原尺寸的 200%），尝试不同缩放算法（如 Image.ANTIALIAS）并对比效果；将所有处理后的图像保存，整理成文档分析不同参数（如旋转角度、缩放比例、缩放算法）对处理结果的影响"
+    },
+    {
+        "module_id": "14",
+        "module_name": "Pillow 实现图片颜色操作",
+        "module_content": "1. 图像颜色模式转换：讲解彩色图转灰度图的方法（convert ('L') 方法），演示 RGB 模式与 RGBA 模式、灰度模式之间的转换，分析不同颜色模式的适用场景（如透明图像使用 RGBA 模式）；2. 像素反转与图层提取：教授像素反转（遍历像素点修改 RGB 值）的实现方法，讲解 RGB 图像的红、绿、蓝单通道图层提取技巧（如分离通道 split () 方法），通过实例展示反转效果与单通道图像；3. 图像融合操作：介绍图像融合（blend () 方法）的原理，演示将两张尺寸相同的图像按指定透明度（alpha 参数）融合的步骤，处理融合过程中的图像格式一致性问题，明确重点为颜色操作方法，难点为复杂颜色变换（如多通道融合）",
+        "module_practice_name": "图片颜色操作实践",
+        "module_practice_content": "使用 Pillow 对指定图片进行颜色操作：通过 convert ('L') 方法将彩色图转为灰度图，实现 RGB 模式与 RGBA 模式的互转；通过遍历像素点修改 RGB 值实现像素反转，使用 split () 方法提取 RGB 图像的红、绿、蓝单通道图层；准备两张尺寸相同的图像，通过 blend () 方法按指定透明度（如 alpha=0.5）进行融合，处理图像格式一致性问题；将所有处理前后的图像保存，对比并记录不同颜色操作的效果"
+    },
+    {
+        "module_id": "15",
+        "module_name": "Pillow 制作 GIF 动图基础",
+        "module_content": "1. GIF 动图原理与 Pillow 支持：讲解 GIF 动图的基本原理（多帧图像连续播放），介绍 Pillow 库中 ImageSequence 模块与 save () 方法制作 GIF 的核心功能，明确 GIF 制作的关键参数（如 duration、loop）；2. GIF 动图帧图像准备：教授使用 Pillow 处理多帧图像的方法，包括制作尺寸相同、内容关联的帧图像（如逐帧改变图形位置、颜色），演示从本地读取多张图像作为帧或动态生成帧图像的步骤；3. GIF 动图生成与保存：指导学生编写代码，使用 save () 方法将帧图像合成为 GIF 动图，设置帧间隔时间（duration）、循环次数（loop=0 为无限循环），演示生成简单动图（如小球移动、文字闪烁）的完整流程",
+        "module_practice_name": "Pillow 制作 GIF 动图",
+        "module_practice_content": "使用 Pillow 制作 GIF 动图：首先准备帧图像（可从本地读取多张尺寸相同、内容关联的图像，或通过 Pillow 动态生成帧图像，如逐帧改变图形位置、颜色）；然后使用 ImageSequence 模块处理帧图像，通过 save () 方法将帧图像合成为 GIF 动图，设置帧间隔时间（如 duration=500 毫秒）、循环次数（loop=0 实现无限循环）；最终生成如小球移动、文字闪烁等效果的 GIF 动图并保存，验证动图播放效果"
+    }
+]
